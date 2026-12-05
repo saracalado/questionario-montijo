@@ -264,8 +264,9 @@
 
       <div class="actions">
         <button type="submit">Submeter Respostas</button>
-        <button type="button" class="secondary" onclick="exportCSV()">
-          ( Exportar Respostas (.CSV)</button> )
+        <button type="button" class="secondary" onclick="exportCSV()"> button type="button" id="btnExportar" style="display: none;" onclick="exportarCSV()">
+    Exportar Respostas (CSV)
+           
       </div>
       <div id="resultBox"></div>
     </form>
@@ -316,6 +317,10 @@
       a.download = 'respostas_risco_inundacao_montijo.csv';
       a.click();
     }
+    if (window.location.search.includes('admin=1')) {
+    document.getElementById('btnExportar').style.display = 'inline-block';
+}
+
   </script>
 </body>
 </html>
