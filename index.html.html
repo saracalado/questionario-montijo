@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionário: Perceção de Risco de Inundação no Montijo</title>
+  <style>
+    :root { --primary: #0f4c81; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+    .container { max-width: 780px; margin: 0 auto; background: var(--card); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); overflow: hidden; }
+    header { background: var(--primary); color: #fff; padding: 28px 32px; }
+    header h1 { margin: 0 0 8px 0; font-size: 1.5rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    form { padding: 28px 32px; }
+    h2 { color: var(--primary); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin: 24px 0 16px 0; }
+    h2:first-of-type { margin-top: 0; }
+    .socio-group { margin-bottom: 18px; }
+    .socio-group > label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .radio-list label { display: block; margin-bottom: 6px; cursor: pointer; padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0; transition: background 0.15s; }
+    .radio-list label:hover { background: #f8fafc; }
+    .legend { background: #eff6ff; border-left: 4px solid var(--primary); padding: 10px 14px; font-size: 0.9rem; margin-bottom: 18px; border-radius: 4px; }
+    .question-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .question-text { margin: 0 0 12px 0; font-size: 0.98rem; }
+    .likert-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .likert-option { display: flex; flex-direction: column; align-items: center; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px 4px; cursor: pointer; transition: all 0.15s; }
+    .likert-option:hover { border-color: var(--primary); background: #f0f9ff; }
+    .likert-option input { margin-bottom: 4px; accent-color: var(--primary); }
+    .likert-num { font-weight: 700; font-size: 1rem; color: var(--primary); }
+    .likert-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    button { background: var(--primary); color: #fff; border: none; padding: 12px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #475569; }
+    #resultBox { display: none; margin-top: 24px; padding: 20px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; }
+    @media (max-width: 600px) { .likert-scale { grid-template-columns: 1fr; } .likert-option { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Perceção de Risco de Inundação na Zona Ribeirinha do Montijo</h1>
+      <p>Questionário anónimo e confidencial para fins estatísticos. Tempo estimado: 2 minutos.</p>
+    </header>
+    <form id="surveyForm">
+      <h2>Secção 1: Caracterização Sociodemográfica</h2>
+      <div class="socio-group">
+        <label>1. Qual é a sua ligação à zona ribeirinha do Montijo?</label>
+        <div class="radio-list">
+          <label><input type="radio" name="relacao" value="Residente na zona ribeirinha" required> Residente na zona ribeirinha</label>
+          <label><input type="radio" name="relacao" value="Residente noutra zona do Montijo"> Residente noutra zona do Montijo</label>
+          <label><input type="radio" name="relacao" value="Comerciante / Trabalhador(a) local"> Comerciante / Trabalhador(a) local</label>
+          <label><input type="radio" name="relacao" value="Visitante"> Visitante</label>
+        </div>
+      </div>
+      <div class="socio-group">
+        <label>2. Faixa etária:</label>
+        <div class="radio-list">
+          <label><input type="radio" name="idade" value="18-29" required> 18–29 anos</label>
+          <label><input type="radio" name="idade" value="30-49"> 30–49 anos</label>
+          <label><input type="radio" name="idade" value="50-64"> 50–64 anos</label>
+          <label><input type="radio" name="idade" value="65+"> 65 anos ou mais</label>
+        </div>
+      </div>
+      <div class="socio-group">
+        <label>3. Já presenciou ou foi afetado(a) por alguma inundação no Montijo?</label>
+        <div class="radio-list">
+          <label><input type="radio" name="experiencia" value="Sim" required> Sim</label>
+          <label><input type="radio" name="experiencia" value="Não"> Não</label>
+        </div>
+      </div>
+
+      <h2>Secção 2: Avaliação da Perceção de Risco (Escala de Likert)</h2>
+      <div class="legend">
+        <strong>Instruções:</strong> Indique o seu grau de concordância de <strong>1 (Discordo totalmente)</strong> a <strong>5 (Concordo totalmente)</strong>.
+      </div>
+      
+      <div class="question-card">
+        <p class="question-text">1. Considero que a zona ribeirinha do Montijo está altamente exposta ao risco de inundações (causadas por marés vivas, galgamentos costeiros ou chuvas intensas) nos próximos anos.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q1" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q1" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q1" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q1" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q1" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+      <div class="question-card">
+        <p class="question-text">2. Acredito que uma inundação de grande escala na frente ribeirinha teria consequências graves para as habitações, o comércio local e as infraestruturas do Montijo.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q2" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q2" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q2" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q2" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q2" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+      <div class="question-card">
+        <p class="question-text">3. Sinto-me pessoalmente preocupado(a) com a possibilidade de ocorrência de cheias ou subidas do nível do estuário do Tejo na zona ribeirinha.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q3" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q3" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q3" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q3" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q3" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+      <div class="question-card">
+        <p class="question-text">4. Sei exatamente que medidas de segurança e autoproteção devo tomar caso ocorra um alerta de inundação enquanto me encontro na zona ribeirinha do Montijo.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q4" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q4" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q4" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q4" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q4" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+      <div class="question-card">
+        <p class="question-text">5. Considero que as infraestruturas de drenagem, proteção ribeirinha e os planos de emergência existentes no Montijo são suficientes para prevenir e gerir eficazmente situações de inundação.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q5" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q5" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q5" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q5" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q5" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+      <div class="question-card">
+        <p class="question-text">6. Os episódios recentes de intempéries e precipitação intensa (em Portugal e na região) aumentaram a minha perceção de vulnerabilidade e o receio de que ocorram inundações graves na zona ribeirinha do Montijo.</p>
+        <div class="likert-scale">
+          
+        <label class="likert-option">
+          <input type="radio" name="q6" value="1" required>
+          <span class="likert-num">1</span>
+          <span class="likert-lbl">Discordo totalmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q6" value="2" required>
+          <span class="likert-num">2</span>
+          <span class="likert-lbl">Discordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q6" value="3" required>
+          <span class="likert-num">3</span>
+          <span class="likert-lbl">Neutro</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q6" value="4" required>
+          <span class="likert-num">4</span>
+          <span class="likert-lbl">Concordo parcialmente</span>
+        </label>
+        <label class="likert-option">
+          <input type="radio" name="q6" value="5" required>
+          <span class="likert-num">5</span>
+          <span class="likert-lbl">Concordo totalmente</span>
+        </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Submeter Respostas</button>
+        <button type="button" class="secondary" onclick="exportCSV()">Exportar Respostas (.CSV)</button>
+      </div>
+      <div id="resultBox"></div>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'montijo_inundacao_respostas_v2';
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const entry = {
+        timestamp: new Date().toISOString(),
+        relacao: fd.get('relacao'),
+        idade: fd.get('idade'),
+        experiencia: fd.get('experiencia'),
+        q1: Number(fd.get('q1')),
+        q2: Number(fd.get('q2')),
+        q3: Number(fd.get('q3')),
+        q4: Number(fd.get('q4')),
+        q5: Number(fd.get('q5')),
+        q6: Number(fd.get('q6'))
+      };
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      list.push(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+      const invQ4 = 6 - entry.q4;
+      const invQ5 = 6 - entry.q5;
+      const indice = ((entry.q1 + entry.q2 + entry.q3 + invQ4 + invQ5 + entry.q6) / 6).toFixed(2);
+
+      const box = document.getElementById('resultBox');
+      box.style.display = 'block';
+      box.innerHTML = '<strong>Obrigado pela sua participação!</strong><br>As suas respostas foram registadas.<br>Índice Global de Perceção de Risco calculado: <strong>' + indice + ' / 5.00</strong> (Total de respostas guardadas neste navegador: ' + list.length + ').';
+      e.target.reset();
+    });
+
+    function exportCSV() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!list.length) { alert('Ainda não existem respostas guardadas neste navegador.'); return; }
+      const headers = ['timestamp','relacao','idade','experiencia','q1','q2','q3','q4','q5','q6'];
+      const rows = list.map(r => headers.map(h => '"' + String(r[h]).replace(/"/g, '""') + '"').join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'respostas_risco_inundacao_montijo.csv';
+      a.click();
+    }
+  </script>
+</body>
+</html>
