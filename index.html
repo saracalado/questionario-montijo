@@ -297,8 +297,9 @@
 
       const box = document.getElementById('resultBox');
       box.style.display = 'block';
-      box.innerHTML = '<strong>Obrigado pela sua participação!</strong><br>As suas respostas foram registadas.<br>Índice Global de Perceção de Risco calculado: <strong>' + indice + ' / 5.00</strong> (Total de respostas guardadas neste navegador: ' + list.length + ').';
-      e.target.reset();
+      box.innerHTML = '<strong>Obrigado pela sua participação!</strong><br>As suas respostas foram registadas.
+       ( <br>Índice Global de Perceção de Risco calculado: <strong>' + indice + ' / 5.00</strong> (Total de respostas guardadas neste navegador: ' + list.length + ').';
+      e.target.reset(); )
     });
 
     function exportCSV() {
